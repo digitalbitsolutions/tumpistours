@@ -1,0 +1,30 @@
+RewriteEngine On
+
+# Forzar HTTPS + sin www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.tumpistours\.com$ [NC]
+RewriteRule ^(.*)$ https://tumpistours.com/$1 [R=301,L]
+
+# Bloquear sitemap antiguo WordPress
+RewriteRule ^sitemap_index.xml$ - [R=410,L]
+RewriteRule ^post-sitemap.xml$ - [R=410,L]
+RewriteRule ^page-sitemap.xml$ - [R=410,L]
+RewriteRule ^category-sitemap.xml$ - [R=410,L]
+RewriteRule ^author-sitemap.xml$ - [R=410,L]
+
+# Redirecciones URLs antiguas WordPress
+Redirect 301 /sample-page/ https://tumpistours.com/
+Redirect 301 /my-account/ https://tumpistours.com/
+Redirect 301 /deals/ https://tumpistours.com/
+Redirect 301 /shop/ https://tumpistours.com/
+Redirect 301 /cart/ https://tumpistours.com/
+Redirect 301 /checkout/ https://tumpistours.com/
+Redirect 301 /welcome/ https://tumpistours.com/
+Redirect 301 /397/ https://tumpistours.com/
+
+# Parámetros WordPress antiguos
+RewriteCond %{QUERY_STRING} (^|&)p=\d+(&|$)
+RewriteRule ^$ https://tumpistours.com/? [R=301,L]
+
+RewriteCond %{QUERY_STRING} replytocom=
+RewriteRule ^$ https://tumpistours.com/? [R=301,L]
